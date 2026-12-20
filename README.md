@@ -7,7 +7,8 @@ Fabric mod is on the [`main`](https://github.com/Comma-off/Not-Enough-Tooltips/t
 When you change the item in your hand, a popup over the hotbar shows its enchantments, durability, damage, armour
 values, potion effects or shulker box contents, and fades after three seconds. It's in English and Russian.
 
-[Horizon on PS4](https://github.com/Comma-off/Horizon-on-PS4) has it built in: turn it on in the Mods page.
+It doesn't work on [Horizon on PS4](https://github.com/Comma-off/Horizon-on-PS4) yet, which can't load separate code
+mods.
 
 ## Building
 
