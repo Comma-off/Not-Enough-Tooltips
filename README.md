@@ -1,22 +1,34 @@
-# Not Enough Tooltips
+# Not Enough Tooltips for Horizon
 
-A lightweight **Fabric** mod for Minecraft 1.21+ that displays a sleek, animated popup showing item statistics whenever you switch items in your main hand.
+[Not Enough Tooltips](https://modrinth.com/mod/notenoughtooltips) rewritten in Rust for
+[Horizon](https://github.com/horizon-rust/horizon), a Minecraft: Java Edition client that doesn't run Java mods. The
+Fabric mod is on the [`main`](https://github.com/Comma-off/Not-Enough-Tooltips/tree/main) branch.
 
-## Features
-- **Dynamic Stats**: Displays Attack Damage and Durability.
-- **Enchantment List**: Shows all current enchantments on the item.
-- **Fade Animation**: Smooth fade-out effect so the UI doesn't clutter your screen.
-- **Lightweight**: Built with performance in mind using native Minecraft rendering.
+When you change the item in your hand, a popup over the hotbar shows its enchantments, durability, damage, armour
+values, potion effects or shulker box contents, and fades after three seconds. It's in English and Russian.
 
-## Installation
-1. Make sure you have **Fabric Loader** installed for 1.21.1.
-2. Download the latest `.jar` from the [Releases](https://github.com/Marmarek-here/Item-Tooltip-MC-Mod/releases) section.
-3. Drop the file into your `.minecraft/mods` folder.
-4. Requires **Fabric API**.
+[Horizon on PS4](https://github.com/Comma-off/Horizon-on-PS4) has it built in: turn it on in the Mods page.
+
+## Building
+
+You need [rustup](https://rustup.rs) and `cargo horizon-mod`, the mod tool in Horizon's repository
+(`crates/cargo-horizon-mod`).
+
+```sh
+cargo horizon-mod build --wasm
+```
+
+Copy `target/horizon-mod/notenoughtooltips.hmod` into the game folder's `horizon-mods/`, and add the line
+`mod.notenoughtooltips:true` to `horizon-mods.txt` beside `options.txt`.
+
+A build runs only in versions of Horizon whose mod API matches the one named in `Cargo.toml`. If the game refuses it,
+run `cargo horizon-mod update` and build again. `cargo test` tests the rules without the game.
+
+## Differences from the Fabric mod
+
+- The popup is lower, right over the armour bar: 52 pixels from the bottom of the screen instead of 80.
+- Potions added by other mods show their name, not their effects.
 
 ## License
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
-
-### WARNING
-Releases are only published on Modrinth.
+[MIT](LICENSE), as the Fabric mod.
